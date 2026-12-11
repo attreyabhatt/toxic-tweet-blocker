@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Toxic Tweet Blocker</title>
+  <link rel="stylesheet" href="../ui/theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <img class="logo" src="../icons/icon128.png" alt="">
+    <div class="brand">
+      <div class="title">Toxic Tweet Blocker</div>
+      <div class="sub" id="status">Protecting your X feed</div>
+    </div>
+    <label class="switch" title="Turn filtering on or off">
+      <input type="checkbox" id="enabled" aria-label="Filtering enabled">
+      <span></span>
+    </label>
+  </header>
+
+  <section class="hero card">
+    <div class="hero-main">
+      <div class="big num" id="today">0</div>
+      <div class="muted">blocked today</div>
+    </div>
+    <div class="hero-side">
+      <div class="mid num" id="total">0</div>
+      <div class="muted">all time</div>
+    </div>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <ul class="legend" id="legend"></ul>
+  </section>
+
+  <section class="card">
+    <div class="row-label">Filter strength</div>
+    <div class="segmented" id="sensitivity" role="group" aria-label="Filter strength">
+      <button type="button" data-value="relaxed">Relaxed</button>
+      <button type="button" data-value="balanced">Balanced</button>
+      <button type="button" data-value="strict">Strict</button>
+    </div>
+    <p class="hint" id="sensHint"></p>
+
+    <div class="row-label">Blocked posts are</div>
+    <div class="segmented" id="displayMode" role="group" aria-label="How blocked posts look">
+      <button type="button" data-value="placeholder">Collapsed</button>
+      <button type="button" data-value="blur">Blurred</button>
+      <button type="button" data-value="remove">Removed</button>
+    </div>
+  </section>
+
+  <section class="card recent">
+    <div class="recent-head">
+      <div class="row-label">Recently blocked</div>
+    </div>
+    <ul id="recent"></ul>
+    <p class="empty muted" id="recentEmpty">Nothing blocked yet. Open X and scroll — toxic posts and replies will be hidden automatically.</p>
+  </section>
+
+  <footer class="actions">
+    <button class="btn primary" id="openBlocked" type="button">View blocked posts</button>
+    <button class="btn" id="openSettings" type="button">Settings</button>
+  </footer>
+
+  <script src="../src/shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

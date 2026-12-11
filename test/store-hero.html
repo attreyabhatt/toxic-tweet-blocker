@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store hero</title>
+<link rel="stylesheet" href="../src/content.css">
+<style>
+  html, body { margin: 0; width: 1280px; height: 800px; overflow: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(1200px 700px at 0% 0%, #0f3d39 0%, #0b1416 55%, #080b0d 100%);
+    color: #e7e9ea; position: relative;
+  }
+  .copy { position: absolute; left: 72px; top: 96px; width: 470px; }
+  .brand { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 20px; color: #5eead4; }
+  .brand img { width: 44px; height: 44px; }
+  h1 { font-size: 54px; line-height: 1.05; letter-spacing: -0.03em; margin: 28px 0 18px; color: #fff; }
+  h1 em { font-style: normal; color: #2dd4bf; }
+  p.lead { font-size: 20px; line-height: 1.45; color: #a9b4bd; margin: 0 0 30px; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; font-size: 17px; color: #d5dade; }
+  li { display: flex; align-items: center; gap: 12px; }
+  li::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: rgba(45, 212, 191, 0.15) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%232dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg>') center / 14px no-repeat; flex: none; }
+
+  .feed {
+    position: absolute; left: 590px; top: 56px; width: 520px; height: 760px;
+    background: #000; border: 1px solid #2f3336; border-radius: 18px 18px 0 0; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.55);
+  }
+  .feed-head { padding: 16px 18px; font-weight: 800; font-size: 19px; border-bottom: 1px solid #2f3336; }
+  .tabs { display: flex; border-bottom: 1px solid #2f3336; font-size: 15px; font-weight: 600; color: #71767b; }
+  .tabs div { flex: 1; text-align: center; padding: 14px 0; }
+  .tabs div.on { color: #e7e9ea; box-shadow: inset 0 -4px 0 #1d9bf0; }
+  ul.posts { list-style: none; margin: 0; padding: 0; display: block; font-size: 15px; color: #e7e9ea; }
+  ul.posts li { display: block; }
+  ul.posts li::before { display: none; }
+  .post { display: flex; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #2f3336; }
+  .av { width: 40px; height: 40px; border-radius: 50%; flex: none; }
+  .meta { color: #71767b; }
+  .meta b { color: #e7e9ea; }
+  .txt { display: block; margin-top: 3px; line-height: 1.35; }
+  .acts { display: flex; gap: 56px; margin-top: 10px; color: #71767b; font-size: 13px; }
+  .ttb-placeholder { font-size: 14px; padding: 13px 16px; }
+
+  .popup {
+    position: absolute; left: 920px; top: 150px; width: 340px; height: 640px; border: 0; border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); background: #0b0f12;
+  }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="brand"><img src="../icons/icon128.png" alt="">Toxic Tweet Blocker</div>
+    <h1>A calmer X feed.<br><em>No hate. No rage bait.</em></h1>
+    <p class="lead">Automatically hides toxic posts and replies on X (Twitter): hate speech, racism, harassment and outrage farming.</p>
+    <ul>
+      <li>Counts every blocked post</li>
+      <li>See exactly what was hidden, and why</li>
+      <li>Relaxed, Balanced or Strict filtering</li>
+      <li>100% private: runs on your device</li>
+    </ul>
+  </div>
+
+  <div class="feed">
+    <div class="feed-head">Home</div>
+    <div class="tabs"><div class="on">For you</div><div>Following</div></div>
+    <ul class="posts" id="posts"></ul>
+  </div>
+
+  <iframe class="popup" src="_popup-preview.html?noseed" title="popup"></iframe>
+
+<script>
+  const P = [
+    ['astro_maya', 'Maya Chen', '#7c3aed', 'Caught the Geminids last night. 40+ meteors in an hour, totally worth the cold ✨'],
+    ['replyguy_88', 'reply guy', '#64748b', 'you are such an idiot, nobody asked 🤡'],
+    ['bakewithben', 'Ben Bakes', '#ea580c', 'First sourdough loaf that actually rose. Six weeks of failures and finally!'],
+    ['outrage_daily', 'Outrage Daily', '#dc2626', "They don't want you to know this. WAKE UP PEOPLE!!! The left is destroying America"],
+    ['anon_4471', 'anon', '#475569', 'go back to your country, they are animals'],
+    ['devjules', 'Jules', '#0891b2', 'Shipped dark mode today. Small thing, big smile. Thanks to everyone who tested it!'],
+    ['mad_online', 'Mad Online', '#9333ea', 'shut up you absolute clown 🤡🤡 get a life'],
+    ['trailrunner', 'Sam on the trail', '#16a34a', 'Sunrise 10k done. The hills were brutal but that view at the top was worth it']
+  ];
+  const ul = document.getElementById('posts');
+  P.forEach(([h, n, c, t], i) => {
+    const li = document.createElement('li');
+    li.setAttribute('data-index', i);
+    li.innerHTML = `<div role="article" data-href="/${h}/status/${1900000000000000000 + i}">
+      <article role="none" class="post">
+        <div class="av" style="background:${c}"></div>
+        <div>
+          <div id="p${i}-author" class="meta"><b>${n}</b> @${h} · ${i + 1}h</div>
+          <span id="p${i}-text" class="txt"></span>
+          <div class="acts"><span>💬 ${12 * (i + 2)}</span><span>🔁 ${7 * (i + 1)}</span><span>♡ ${31 * (i + 3)}</span></div>
+        </div>
+      </article></div>`;
+    li.querySelector('.txt').textContent = t;
+    ul.appendChild(li);
+  });
+</script>
+<script src="../src/shared.js"></script>
+<script src="../src/classifier.js"></script>
+<script src="store-seed.js"></script>
+<script src="mock-chrome.js"></script>
+<script src="../src/content.js"></script>
+</body>
+</html>

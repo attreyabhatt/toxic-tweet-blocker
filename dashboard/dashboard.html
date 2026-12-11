@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blocked posts · Toxic Tweet Blocker</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <link rel="stylesheet" href="../ui/theme.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#blocked">
+        <img class="logo" src="../icons/icon128.png" alt="">
+        <span>Toxic Tweet Blocker</span>
+      </a>
+      <nav class="tabs" role="tablist">
+        <a href="#blocked" role="tab" data-tab="blocked">Blocked posts</a>
+        <a href="#settings" role="tab" data-tab="settings">Settings</a>
+        <a href="#test" role="tab" data-tab="test">Test the filter</a>
+      </nav>
+      <label class="power">
+        <span id="powerLabel">On</span>
+        <span class="switch"><input type="checkbox" id="enabledTop" aria-label="Filtering enabled"><span></span></span>
+      </label>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ============================================================ BLOCKED -->
+    <section id="tab-blocked" class="tab" hidden>
+      <div class="stats">
+        <div class="stat"><div class="stat-num num" id="sToday">0</div><div class="stat-label">Blocked today</div></div>
+        <div class="stat"><div class="stat-num num" id="sTotal">0</div><div class="stat-label">Blocked all time</div></div>
+        <div class="stat"><div class="stat-num num" id="sReplies">0</div><div class="stat-label">Replies in history</div></div>
+        <div class="stat"><div class="stat-num num" id="sPosts">0</div><div class="stat-label">Posts in history</div></div>
+      </div>
+
+      <div class="breakdown card">
+        <div class="section-title">What was blocked</div>
+        <div class="bars" id="catBars"></div>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="Search blocked posts or @accounts" aria-label="Search blocked posts">
+        <select id="catFilter" aria-label="Filter by category">
+          <option value="">All categories</option>
+        </select>
+        <select id="kindFilter" aria-label="Filter by type">
+          <option value="">Posts &amp; replies</option>
+          <option value="post">Posts only</option>
+          <option value="reply">Replies only</option>
+        </select>
+        <label class="check"><input type="checkbox" id="blurText" checked> Blur text</label>
+      </div>
+
+      <div class="count-line muted" id="countLine"></div>
+      <ol class="feed" id="feed"></ol>
+      <div class="empty" id="emptyState" hidden>
+        <img src="../icons/icon128.png" alt="" width="56" height="56">
+        <h2>Your feed is clean</h2>
+        <p class="muted">No blocked posts yet. Browse <a href="https://x.com/home" target="_blank" rel="noopener">x.com</a> and anything hateful, racist or rage-baiting will be hidden and listed here.</p>
+      </div>
+      <div class="more"><button class="btn" id="loadMore" type="button" hidden>Load more</button></div>
+    </section>
+
+    <!-- =========================================================== SETTINGS -->
+    <section id="tab-settings" class="tab" hidden>
+      <div class="card group">
+        <div class="setting">
+          <div>
+            <div class="setting-title">Filtering</div>
+            <div class="setting-desc">Hide toxic posts and replies on x.com and twitter.com.</div>
+          </div>
+          <span class="switch"><input type="checkbox" id="enabled" aria-label="Filtering enabled"><span></span></span>
+        </div>
+        <div class="setting stack">
+          <div>
+            <div class="setting-title">Filter strength</div>
+            <div class="setting-desc" id="sensDesc"></div>
+          </div>
+          <div class="segmented" id="sensitivity" role="group" aria-label="Filter strength">
+            <button type="button" data-value="relaxed">Relaxed</button>
+            <button type="button" data-value="balanced">Balanced</button>
+            <button type="button" data-value="strict">Strict</button>
+          </div>
+        </div>
+        <div class="setting stack">
+          <div>
+            <div class="setting-title">How blocked posts appear</div>
+            <div class="setting-desc">Collapsed shows a thin bar with a Show button. Blurred keeps the post’s space. Removed hides it completely.</div>
+          </div>
+          <div class="segmented" id="displayMode" role="group" aria-label="How blocked posts appear">
+            <button type="button" data-value="placeholder">Collapsed</button>
+            <button type="button" data-value="blur">Blurred</button>
+            <button type="button" data-value="remove">Removed</button>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="h2">What to block</h2>
+      <div class="card group" id="catToggles"></div>
+
+      <h2 class="h2">Your lists</h2>
+      <div class="card group lists">
+        <label class="list-field">
+          <span class="setting-title">Always block these words or phrases</span>
+          <span class="setting-desc">One per line. Any post containing one is hidden, whatever the filter strength.</span>
+          <textarea id="customBlockWords" rows="5" placeholder="crypto giveaway&#10;spoilers"></textarea>
+        </label>
+        <label class="list-field">
+          <span class="setting-title">Never count these words</span>
+          <span class="setting-desc">One per line. Use this to stop false positives, e.g. a team name or “i hate mondays”.</span>
+          <textarea id="customAllowWords" rows="5" placeholder="hate mondays"></textarea>
+        </label>
+        <label class="list-field">
+          <span class="setting-title">Never filter these accounts</span>
+          <span class="setting-desc">One @handle per line. Posts from these accounts are always shown.</span>
+          <textarea id="allowedAccounts" rows="5" placeholder="@nasa"></textarea>
+        </label>
+        <div class="list-actions">
+          <span class="saved muted" id="savedMsg" aria-live="polite"></span>
+          <button class="btn primary" id="saveLists" type="button">Save lists</button>
+        </div>
+      </div>
+
+      <h2 class="h2">Privacy &amp; data</h2>
+      <div class="card group">
+        <div class="setting">
+          <div>
+            <div class="setting-title">Keep a history of blocked posts</div>
+            <div class="setting-desc">Stored only in this browser (last 1,000 posts). Turn off to keep counts without saving post text.</div>
+          </div>
+          <span class="switch"><input type="checkbox" id="keepHistory" aria-label="Keep history"><span></span></span>
+        </div>
+        <div class="setting">
+          <div>
+            <div class="setting-title">Your data</div>
+            <div class="setting-desc">Everything runs on your device. Nothing is sent to any server.</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="exportBtn" type="button">Export JSON</button>
+            <button class="btn danger" id="clearBtn" type="button">Clear history &amp; counts</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== TEST -->
+    <section id="tab-test" class="tab" hidden>
+      <div class="card test">
+        <label for="testInput" class="setting-title">Paste any post to see how the filter scores it</label>
+        <p class="setting-desc">Uses your current filter strength, categories and lists.</p>
+        <textarea id="testInput" rows="5" placeholder="e.g. Unpopular opinion: you people are absolutely DISGUSTING!!!"></textarea>
+        <div class="test-result" id="testResult"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../src/shared.js"></script>
+  <script src="../src/classifier.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

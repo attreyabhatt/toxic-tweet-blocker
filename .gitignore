@@ -1,0 +1,10 @@
+# Local tooling
+.claude/
+__pycache__/
+*.pyc
+
+# Build output (re-create with: python tools/package.py)
+store/*.zip
+
+# Temporary files from tools/render_store_assets.py
+test/_*
