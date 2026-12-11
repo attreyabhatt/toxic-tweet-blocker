@@ -59,7 +59,9 @@ Toxic Tweet Blocker is an independent project and is not affiliated with, endors
 **Language:** English
 **Mature content:** No
 
-**Official URL / Homepage URL / Support URL:** optional, but add them if you can. Use a GitHub repo, a simple landing page, or your website. A support URL raises trust and conversion.
+**Homepage URL:** https://attreyabhatt.github.io/toxic-tweet-blocker/
+**Support URL:** https://github.com/attreyabhatt/toxic-tweet-blocker/issues
+**Official URL:** leave as None. It needs a domain verified in Google Search Console, which github.io doesn't give you.
 
 ---
 
@@ -82,7 +84,7 @@ Toxic Tweet Blocker is an independent project and is not affiliated with, endors
 **Data usage**
 - Tick **Website content**. The extension reads post text and stores the text of blocked posts locally. This is the conservative choice. Since the data never leaves the device, some developers tick nothing, but declaring it avoids a rejection for under-disclosure.
 - Tick all three certifications (not sold to third parties, not used for unrelated purposes, not used for creditworthiness or lending).
-- **Privacy policy URL:** required once any data type is ticked. Host `PRIVACY.md` (in this folder) somewhere public, such as a GitHub repo, GitHub Pages, Google Sites or a Notion page, and paste its link.
+- **Privacy policy URL:** https://attreyabhatt.github.io/toxic-tweet-blocker/privacy.html
 
 ---
 
@@ -100,6 +102,7 @@ Then click **Submit for review**. A first review usually takes a few days. Exten
 
 - The Web Store ranks largely on installs, active users, ratings and review count. Ask early users for a rating; the first 10–20 reviews matter most.
 - Keep the title and summary as they are. Changing them often can reset momentum.
-- Link the store page from a GitHub README, Reddit communities about Twitter/X or online safety, and Product Hunt. Outside links help both Google and Web Store ranking.
+- Once the listing is live, swap the homepage's "Install for Chrome" button (in `docs/index.html`) to the Web Store link.
+- Link the store page from the GitHub README, Reddit communities about Twitter/X or online safety, and Product Hunt. Outside links help both Google and Web Store ranking.
 - Answer every review in the dashboard. Reply rate shows on the listing.
 - Don't add keyword lists to the description. The Web Store's spam policy rejects or demotes listings with them.
